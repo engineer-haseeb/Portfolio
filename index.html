@@ -1,18 +1,129 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abdul Haseeb Soomro | Edge computing</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdul Haseeb Soomro | Vehicular Edge Computing</title>
+<meta name="description" content="Abdul Haseeb Soomro, MS student in Computer Science at SWUST. Research on vehicular edge computing, task offloading and queue stability. Publications, code and an interactive experiment.">
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#faf9f5;color:#172f38;max-width:1030px;padding:3vw 5vw;font:17px/1.55 system-ui}header,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header{border-bottom:1px solid #bccac6;padding-bottom:18px}a{color:#08695e;text-underline-offset:4px}small,header b{font: bold 13px monospace;letter-spacing:.09em;color:#096b61}h1,h2{font:normal clamp(38px,6vw,72px)/1.08 Georgia;letter-spacing:-.035em;margin:18px 0}h2{font-size:clamp(28px,4vw,40px)}section{padding:36px 0}p{max-width:740px}article{padding:clamp(16px,4vw,36px);background:#122f3b;color:white;border-radius:16px}article small,article a{color:#86dfcd}article p{color:#d9e7ec}input{display:block;accent-color:#75dfc8;width:100%}nav{font-size:15px}label{flex:1;min-width:150px}button{background:transparent;border:1px solid #87abae;color:white;border-radius:8px;padding:10px 16px;cursor:pointer}svg{width:100%;margin-top:20px}table{width:100%;border-collapse:collapse;text-align:right;font-size:clamp(12px,2vw,16px)}td,th{padding:10px 0;border-bottom:1px solid #41606b}td:first-child,th:first-child{text-align:left}footer{border-top:1px solid #bccac6;padding:20px 0;font-size:14px}
-</style><header><b>RESEARCH PORTFOLIO</b><nav><a href="#demo">Experiment</a><a href="#paper">Publication</a><a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">LinkedIn</a><a href="https://scholar.google.com/citations?user=1nBhSbAAAAAJ&amp;hl=en">Google Scholar</a></nav></header>
-<section><small>VEHICULAR EDGE COMPUTING</small><h1>Abdul Haseeb Soomro</h1>
-<p style="font:normal 25px/1.35 Georgia">When vehicles compete for limited computing capacity, which tasks should a roadside server accept?</p>
-<p>I study admission control, server selection and resource allocation in mobile networks. My master’s research connects wireless communication with queueing and multi-agent learning.</p>
-<p>MS Computer Science, Southwest University of Science and Technology, expected June 2027<br>BS Electrical Engineering, FAST-NUCES Karachi</p><small>SEEKING FUNDED PhD OPPORTUNITIES FOR FALL 2027</small></section>
-<article id="demo"><small>INTERACTIVE EXPERIMENT / 01</small><h2>What does a shorter queue cost?</h2>
+*{box-sizing:border-box}
+:root{--ink:#102d49;--blue:#145fa6;--line:#d5e1ec}
+body{margin:0;color:#30485e;font:17px/1.62 Arial,sans-serif}
+.wrap{width:min(1100px,90%);margin:auto}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#087768}
+header,.links,nav,.controls,footer,.brand{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:21px 0;font-size:15px}
+.brand,nav a{text-decoration:none;color:var(--ink)}
+.brand{font:bold 21px Arial;gap:10px}
+.brand span{border-radius:50%;background:var(--ink);color:white;font:600 14px/42px Arial;text-align:center;width:42px}
+nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(114deg,#f4f9fd,#e6f1fc);border-block:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:56% 44%;align-items:center;padding:60px 0}
+h1,h2,h3{font:600 36px/1.16 Arial,sans-serif;letter-spacing:-.025em;color:var(--ink);margin:0 0 16px}
+h1{font-size:clamp(40px,4.5vw,63px);margin:10px 0 13px}
+h3{font-size:25px;line-height:1.28}
+small,.year{font:bold 12px/1.5 Arial;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+p{margin:12px 0}
+.lead{font:21px/1.45 Georgia;color:#214664}
+.links{font-size:15px;font-weight:bold;gap:12px 22px;margin-top:22px}
+.links a{text-decoration:none;border-bottom:1px solid #a0bad2}
+.links .primary{background:#144f88;color:white;border:0;padding:10px 18px;border-radius:5px}
+.primary:hover{background:#103451}
+.art{width:100%;display:block}
+.row{display:grid;grid-template-columns:25% minmax(0,1fr);border-bottom:1px solid var(--line);padding:45px 0;gap:0}
+.row p:first-child{margin-top:0}
+.row p:last-child{margin-bottom:0}
+.row h2{font-size:32px}
+strong{color:var(--ink)}
+.paper{border-left:3px solid #3688c5;padding-left:24px}
+.paper h3{margin:8px 0 12px}
+details{margin-top:18px}summary{color:var(--blue);cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 monospace;background:#f1f6fa;padding:16px}
+article{background:#102e49;color:#dbe9f7;padding:clamp(20px,5vw,55px);margin:44px auto;border-radius:12px}
+article h2{color:white;margin-top:10px}
+article small,article a{color:#88e5d9}
+.controls{margin:28px 0 6px}
+label{flex:1;min-width:190px}output{font-weight:bold;color:#88e5d9}
+input{display:block;accent-color:#78e6d1;width:100%;margin:10px 0}
+button{background:transparent;border:1px solid #a4c4df;color:white;border-radius:5px;padding:10px 16px;cursor:pointer}
+#plot{width:100%}table{width:100%;border-collapse:collapse;text-align:right;font-size:clamp(12px,2vw,16px)}
+td,th{padding:10px 0;border-bottom:1px solid #41606b}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line)}
+@media(max-width:850px){.intro,.row{grid-template-columns:100%;padding:32px 0}.art{max-width:440px;margin:20px auto 0}header{gap:12px}nav{gap:8px 16px;font-size:14px}.paper{padding-left:15px}body{font-size:16px}.links{gap:12px 16px;font-size:14px}.controls{gap:10px}article{margin:26px 0}.row h2{font-size:28px}h3{font-size:22px}}
+@media(max-width:390px){article{padding:14px}.wrap{width:92%}nav{gap:12px;font-size:13px}}
+
+:root{--ink:#f0f6ff;--blue:#6be6fa;--line:#21324b;color-scheme:dark}
+body{background:#070e1b;color:#bdcbe0}
+.hero{background:radial-gradient(ellipse at 78% 54%,#122952 0,transparent 48%),linear-gradient(105deg,#0b1526,#080e20)}
+.brand span{background:linear-gradient(130deg,#67edff,#b699ff);color:#071324;border-radius:12px}
+h1{background:linear-gradient(99deg,#fff 30%,#9aeafa 75%,#baaaff);background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:700;letter-spacing:-.055em}
+.lead{color:#e5edff;font:500 19px/1.5 Arial}
+small,.year{font:600 13px/1.6 monospace;letter-spacing:.12em}
+a:hover,article a:hover{color:white}
+.links .primary{background:#72e6fc;color:#061529}
+.links .primary:hover{background:#c4f6ff}
+.links a{border-color:#37637b}
+article,pre{background:#0e1c31;border:1px solid #243c59}
+.scene{position:relative}
+canvas{display:block;width:100%;height:auto}
+.scene button{position:absolute;bottom:0;right:0;background:#081427;border-color:#37516c;font:13px monospace}
+button:hover{background:#264161}
+.row h2:before{display:block;content:"";width:36px;height:3px;background:linear-gradient(90deg,#63ebff,#a38aff);margin-bottom:12px}
+.paper{border-color:#9a8aff}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.intro>div:first-child{animation:appear .65s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:850px){.scene{width:min(100%,400px);margin:10px auto 0}.hero{background:radial-gradient(circle at 50% 76%,#152c51,transparent 44%),#0b1526}}
+</style></head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><span>AHS</span>Abdul Haseeb Soomro</a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#paper">Publications</a><a href="#demo">Experiment</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></header>
+<main><div class="hero" id="about"><div class="wrap intro"><div>
+<small>Vehicular Edge Computing</small>
+<h1>Abdul Haseeb Soomro</h1>
+<p class="lead">MS student in Computer Science<br>Southwest University of Science and Technology · Mianyang, China</p>
+<p>I study how vehicles share wireless bandwidth and roadside computing power. My research asks which tasks a busy edge server should accept and which should stay on the vehicle.</p>
+<div class="links"><a class="primary" href="#paper">Read my work ↓</a><a href="https://scholar.google.com/citations?user=1nBhSbAAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://github.com/engineer-haseeb">GitHub ↗</a><a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">LinkedIn ↗</a></div>
+</div>
+<div class="scene"><canvas width="1000" height="880" id="network" aria-hidden="true"></canvas><button id="motion" type="button" hidden>Pause motion</button></div>
+</div></div>
+<div class="wrap">
+<section class="row" id="news"><h2>News</h2><div>
+<p><span class="year">Fall 2027</span> &nbsp; I’m seeking a funded PhD position in mobile edge computing, wireless networks or multi-agent learning. <a href="#contact">Get in touch</a></p>
+<p><span class="year">2026</span> &nbsp; Our <a href="#paper">paper on learning automata</a> appeared in <em>Information Management and Computer Science</em>. The implementation is available on GitHub.</p>
+</div></section>
+<section class="row" id="research"><h2>Research</h2><div>
+<p><strong>Task admission and queue stability.</strong> When several vehicles send tasks to one roadside server, a short queue can mean fast service or a high rejection rate. I study both outcomes alongside transmission delays and computing capacity.</p>
+<p><strong>Distributed decision-making.</strong> I’m interested in how users learn to share resources from local feedback, and how multi-agent reinforcement learning and Lyapunov optimization can help manage changing network loads.</p>
+</div></section>
+<section class="row" id="paper"><h2>Publications</h2><div class="paper">
+<small>Journal article · 2026</small>
+<h3>Learning Automata for Dynamic Multi-User Computation Offloading in Mobile Edge Computing: A Linear Reward-Penalty Approach</h3>
+<p><strong>A. H. Soomro</strong> and H. M. Younis<br><em>Information Management and Computer Science</em>, 9(2), 50–58.</p>
+<p>Each user updates the probability of offloading a task based on rewards and penalties. We study how these individual decisions evolve when users share an edge server.</p>
+<div class="links"><a href="https://imcs.org.my/2imcs2026-50-58/">Read paper ↗</a><a href="https://github.com/engineer-haseeb/A-MEC-Computation-Offloading">Source code ↗</a><a href="publication.bib" download>Download BibTeX ↓</a></div>
+<details><summary>Show citation</summary><pre>@article{soomro2026offloading,
+  author = {Soomro, A. H. and Younis, H. M.},
+  title = {Learning Automata for Dynamic Multi-User Computation Offloading in Mobile Edge Computing: A Linear Reward-Penalty Approach},
+  journal = {Information Management and Computer Science},
+  volume = {9},
+  number = {2},
+  pages = {50--58},
+  year = {2026},
+  url = {https://imcs.org.my/2imcs2026-50-58/}
+}
+</pre></details>
+</div></section>
+<article id="demo"><small>Interactive experiment</small><h2>What does a shorter queue cost?</h2>
 <p>Two bursts of work reach one server over 80 time slots. Adjust the admission cap or processing capacity. Each accepted task can be served in the same slot. Rejected tasks leave the system.</p>
 <div class="controls"><label>Cap before service <output id="cap"></output><input id="limit" type="range" min="1" max="80" value="16"></label><label>Tasks served per slot <output id="rate"></output><input id="speed" type="range" min="1" max="9" value="4"></label><button id="reset">Reset</button></div>
-<svg viewBox="0 0 700 225" role="img" aria-label="End-of-slot queue length across 80 time slots"></svg>
+<svg id="plot" viewBox="0 0 700 225" role="img" aria-label="End-of-slot queue length across 80 time slots"></svg>
 <table><thead><tr><th>Policy</th><th>Served</th><th>Rejected</th><th>Peak</th><th>Mean</th></tr></thead><tbody></tbody></table><p id="note" aria-live="polite"></p><p>Independent synthetic demonstration. It excludes wireless delays and mobility. These figures are separate from my thesis and publication.</p><a href="https://github.com/engineer-haseeb/Portfolio/blob/main/simulate.py">View Python experiment ↗</a></article>
-<section id="paper"><small>PUBLICATION / 2026</small><h2>Learning to offload tasks</h2><p>How can users learn when to offload work without a central scheduler? Our study examines how reward and penalty feedback changes each user’s decision probabilities.</p><p>A. H. Soomro and H. M. Younis (2026). Learning automata for dynamic multi-user computation offloading in mobile edge computing: A linear reward-penalty approach. Information Management and Computer Science, 9(2), 50–58.</p><a href="https://imcs.org.my/2imcs2026-50-58/">Read or download the paper ↗</a> &nbsp; <a href="https://github.com/engineer-haseeb/A-MEC-Computation-Offloading">LA-MEC code ↗</a></section>
-<footer>Abdul Haseeb Soomro &nbsp; / &nbsp; Mianyang, China</footer>
+<section class="row" id="education"><h2>Education</h2><div>
+<p><strong>MS in Computer Science</strong> · Expected June 2027<br>Southwest University of Science and Technology, Mianyang, China</p>
+<p><strong>BS in Electrical Engineering</strong><br>FAST National University of Computer and Emerging Sciences, Karachi, Pakistan</p></div></section>
+<section class="row" id="contact"><h2>Contact</h2><div><p>For PhD opportunities or research collaborations, <a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">message me on LinkedIn ↗</a>.</p></div></section>
+</div></main>
+<footer class="wrap"><span>Abdul Haseeb Soomro · Mianyang, China</span><a href="#top">Back to top ↑</a></footer>
 <script>
 const get=id=>document.getElementById(id), L=get('limit'), S=get('speed');
 function draw(){
@@ -22,10 +133,77 @@ let q=0,r=0,n=0,y=[0];
 for(let t=1;t<=80;t++){
 let a=t<=12?2:t<=28?7:t<=40?2:t<=50?8:1;
 r+=Math.max(0,q+a-bound);q=Math.min(bound,q+a);let done=Math.min(q,+S.value);n+=done;q-=done;y.push(q)}
-return {q,r,n,y,peak:Math.max(...y),mean:(y.reduce((a,b)=>a+b)/80).toFixed(2)}})
+return {q,r,n,y,peak:Math.max(...y),mean:(Math.round(y.reduce((a,b)=>a+b)/80*100)/100).toFixed(2)}})
 let m=Math.max(2,Math.ceil(data[0].peak/2)*2), colors=['#ffc77e','#78e6d1'];
-document.querySelector('svg').innerHTML='<g fill="#d1e1e6" font-size="18">'+[0,1,2].map(i=>'<path stroke="#395967" d="M46 '+(180-i*75)+'h640"/><text x="2" y="'+(186-i*75)+'">'+i*m/2+'</text>').join('')+'<text x="46" y="211">0</text><text x="300" y="211">Time slot</text><text x="660" y="211">80</text></g>'+data.map((d,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="4" points="'+d.y.map((q,t)=>(46+t*8)+','+(180-q*150/m)).join(' ')+'"/>').join('');
+get('plot').innerHTML='<g fill="#d1e1e6" font-size="18">'+[0,1,2].map(i=>'<path stroke="#395967" d="M46 '+(180-i*75)+'h640"/><text x="2" y="'+(186-i*75)+'">'+i*m/2+'</text>').join('')+'<text x="46" y="211">0</text><text x="300" y="211">Time slot</text><text x="660" y="211">80</text></g>'+data.map((d,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="4" points="'+d.y.map((q,t)=>(46+t*8)+','+(180-q*150/m)).join(' ')+'"/>').join('');
 document.querySelector('tbody').innerHTML=data.map((d,i)=>'<tr><td style="color:'+colors[i]+'">'+(i?'Capped':'Accept all')+'</td>'+[d.n,d.r,d.peak,d.mean].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
 get('note').textContent='Of 270 tasks, the cap rejects '+data[1].r+'. At slot 80, '+data[0].q+' remain under unrestricted admission and '+data[1].q+' under capped admission. Peak and mean measure backlog after service.'}
-L.oninput=S.oninput=draw;get('reset').onclick=()=>{L.value=16;S.value=4;draw()};draw()
-</script></html>
+L.oninput=S.oninput=draw;get('reset').onclick=()=>{L.value=16;S.value=4;draw()};draw();
+</script>
+<script>
+(()=>{
+const canvas=document.getElementById('network'),ctx=canvas.getContext('2d'),toggle=document.getElementById('motion');
+if(!ctx)return;
+const tau=Math.PI*2,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let time=0,last=0,paused=reduce.matches,visible=true,frame=0;
+ctx.scale(2,2);ctx.translate(250,215);
+function dot(x,y,r,color){
+ ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=color;ctx.fill();
+}
+const nodes=Array.from({length:180},(_,i)=>{
+ const z=1-2*(i+.5)/180,r=Math.sqrt(1-z*z),a=i*2.399963;
+ return [r*Math.cos(a),z,r*Math.sin(a)]
+});
+const edges=[];
+nodes.forEach((a,i)=>nodes.slice(0,i).forEach((b,j)=>{
+ if(a.reduce((v,n,k)=>v+n*b[k],0)>.95)edges.push([i,j])
+}));
+function paint(){
+ ctx.clearRect(-250,-215,500,440);
+ for(let i=1;i<145;i++)dot(i*137%496-248,i*i*43%414-207,i%5===0?1.2:.65,'rgba(148,207,255,'+(.4+.27*Math.sin(i+time))+')');
+ const glow=ctx.createRadialGradient(-42,-45,8,0,0,190);
+ ['#203964','#10244b','#0a142d','#22678b','#2559ad00'].forEach((c,i)=>glow.addColorStop([0,.48,.78,.805,1][i],c));
+ dot(0,0,190,glow);
+ const points=nodes.map(([x,y,z])=>{
+ const a=time*.18,u=x*Math.cos(a)+z*Math.sin(a),v=z*Math.cos(a)-x*Math.sin(a);
+ return [151*(u*.94-y*.341),151*(u*.341+y*.94),v]});
+ for(const [i,j] of edges){
+ const [x,y,z]=points[i],[X,Y,Z]=points[j];
+ if(z+Z<-.25)continue;
+ ctx.strokeStyle=x>48?'#ac97ff':'#56dfff';ctx.globalAlpha=.13+.18*Math.max(0,z+Z);
+ ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()
+ }
+ ctx.globalAlpha=1;
+ points.forEach(([x,y,z],i)=>{
+ if(z<0)return;
+ const col=x>48?'#c3adff':'#71efff';
+ if(i%7===0){dot(x,y,10,col+'20');dot(x,y,5,col+'60')}
+ dot(x,y,i%7===0?2.9:1.6,col)
+ });
+ for(let i=0;i<3;i++){
+ ctx.save();ctx.rotate([-.36,.83,-1.12][i]);
+ const col=['#63edff','#ab93ff','#7caaff'][i],r=221-i*15,h=55+i*14;
+ ctx.lineWidth=1.1;ctx.strokeStyle=col+'94';ctx.beginPath();ctx.ellipse(0,0,r,h,0,0,Math.PI);ctx.stroke();
+ let t=(time*(.55+i*.13)+i*2.2)%tau;
+ if(t<Math.PI||Math.hypot(r*Math.cos(t),h*Math.sin(t))>153){
+ for(let k=18;k>=0;k--)dot(r*Math.cos(t-k*.012),h*Math.sin(t-k*.012),3-k*.14,col+'80');
+ ctx.shadowBlur=18;ctx.shadowColor=col;dot(r*Math.cos(t),h*Math.sin(t),4,'white');ctx.shadowBlur=0}
+ ctx.restore()
+ }
+}
+function tick(now){
+ if(now-last>=32){time+=Math.min(.08,(now-last)/1000);last=now;paint()}
+ frame=requestAnimationFrame(tick)
+}
+function sync(){
+ cancelAnimationFrame(frame);toggle.textContent=paused?'Play motion':'Pause motion';
+ if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+}
+toggle.hidden=false;toggle.onclick=()=>{paused=!paused;sync()};
+document.addEventListener('visibilitychange',sync);
+if(reduce.addEventListener)reduce.addEventListener('change',()=>{paused=reduce.matches;sync()});
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
+paint();sync()
+})();
+</script>
+</body></html>
