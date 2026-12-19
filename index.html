@@ -1,23 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abdul Haseeb Soomro | Edge computing</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf9f5;color:#172f38;max-width:1030px;padding:3vw 5vw;font:17px/1.55 system-ui}header,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header{border-bottom:1px solid #bccac6;padding-bottom:18px}a{color:#08695e;text-underline-offset:4px}small,header b{font: bold 13px monospace;letter-spacing:.09em;color:#096b61}h1,h2{font:normal clamp(38px,6vw,72px)/1.08 Georgia;letter-spacing:-.035em;margin:18px 0}h2{font-size:clamp(28px,4vw,40px)}section{padding:36px 0}p{max-width:740px}article{padding:clamp(16px,4vw,36px);background:#122f3b;color:white;border-radius:16px}article small,article a{color:#86dfcd}article p{color:#d9e7ec}input{display:block;accent-color:#75dfc8;width:100%}nav{font-size:15px}label{flex:1;min-width:150px}button{background:transparent;border:1px solid #87abae;color:white;border-radius:8px;padding:10px 16px;cursor:pointer}svg{width:100%;margin-top:20px}table{width:100%;border-collapse:collapse;text-align:right;font-size:clamp(12px,2vw,16px)}td,th{padding:10px 0;border-bottom:1px solid #41606b}td:first-child,th:first-child{text-align:left}footer{border-top:1px solid #bccac6;padding:20px 0;font-size:14px}
+</style><header><b>RESEARCH PORTFOLIO</b><nav><a href="#demo">Experiment</a><a href="#paper">Publication</a><a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">LinkedIn</a></nav></header>
+<section><small>VEHICULAR EDGE COMPUTING</small><h1>Abdul Haseeb Soomro</h1>
+<p style="font:normal 25px/1.35 Georgia">When vehicles compete for limited computing capacity, which tasks should a roadside server accept?</p>
+<p>I study admission control, server selection and resource allocation in mobile networks. My master’s research connects wireless communication with queueing and multi-agent learning.</p>
+<p>MS Computer Science, Southwest University of Science and Technology, expected June 2027<br>BS Electrical Engineering, FAST-NUCES Karachi</p><small>SEEKING FUNDED PhD OPPORTUNITIES FOR FALL 2027</small></section>
+<article id="demo"><small>INTERACTIVE EXPERIMENT / 01</small><h2>What does a shorter queue cost?</h2>
+<p>Two bursts of work reach one server over 80 time slots. Adjust the admission cap or processing capacity. Each accepted task can be served in the same slot. Rejected tasks leave the system.</p>
+<div class="controls"><label>Cap before service <output id="cap"></output><input id="limit" type="range" min="1" max="80" value="16"></label><label>Tasks served per slot <output id="rate"></output><input id="speed" type="range" min="1" max="9" value="4"></label><button id="reset">Reset</button></div>
+<svg viewBox="0 0 700 225" role="img" aria-label="End-of-slot queue length across 80 time slots"></svg>
+<table><thead><tr><th>Policy</th><th>Served</th><th>Rejected</th><th>Peak</th><th>Mean</th></tr></thead><tbody></tbody></table><p id="note" aria-live="polite"></p><p>Independent synthetic demonstration. It excludes wireless delays and mobility. These figures are separate from my thesis and publication.</p><a href="https://github.com/engineer-haseeb/Portfolio/blob/main/simulate.py">View Python experiment ↗</a></article>
+<section id="paper"><small>PUBLICATION / 2026</small><h2>Learning to offload tasks</h2><p>How can users learn when to offload work without a central scheduler? Our study examines how reward and penalty feedback changes each user’s decision probabilities.</p><p>A. H. Soomro and H. M. Younis (2026). Learning automata for dynamic multi-user computation offloading in mobile edge computing: A linear reward-penalty approach. Information Management and Computer Science, 9(2), 50–58.</p><a href="https://doi.org/10.26480/imcs.02.2026.50.58">Read the paper ↗</a> &nbsp; <a href="https://github.com/engineer-haseeb/A-MEC-Computation-Offloading">LA-MEC code ↗</a></section>
+<footer>Abdul Haseeb Soomro &nbsp; / &nbsp; Mianyang, China</footer>
+<script>
+const get=id=>document.getElementById(id), L=get('limit'), S=get('speed');
+function draw(){
+get('cap').value=L.value;get('rate').value=S.value;
+const data=[Infinity,+L.value].map(bound=>{
+let q=0,r=0,n=0,y=[0];
+for(let t=1;t<=80;t++){
+let a=t<=12?2:t<=28?7:t<=40?2:t<=50?8:1;
+r+=Math.max(0,q+a-bound);q=Math.min(bound,q+a);let done=Math.min(q,+S.value);n+=done;q-=done;y.push(q)}
+return {q,r,n,y,peak:Math.max(...y),mean:(y.reduce((a,b)=>a+b)/80).toFixed(2)}})
+let m=Math.max(2,Math.ceil(data[0].peak/2)*2), colors=['#ffc77e','#78e6d1'];
+document.querySelector('svg').innerHTML='<g fill="#d1e1e6" font-size="18">'+[0,1,2].map(i=>'<path stroke="#395967" d="M46 '+(180-i*75)+'h640"/><text x="2" y="'+(186-i*75)+'">'+i*m/2+'</text>').join('')+'<text x="46" y="211">0</text><text x="300" y="211">Time slot</text><text x="660" y="211">80</text></g>'+data.map((d,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="4" points="'+d.y.map((q,t)=>(46+t*8)+','+(180-q*150/m)).join(' ')+'"/>').join('');
+document.querySelector('tbody').innerHTML=data.map((d,i)=>'<tr><td style="color:'+colors[i]+'">'+(i?'Capped':'Accept all')+'</td>'+[d.n,d.r,d.peak,d.mean].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+get('note').textContent='Of 270 tasks, the cap rejects '+data[1].r+'. At slot 80, '+data[0].q+' remain under unrestricted admission and '+data[1].q+' under capped admission. Peak and mean measure backlog after service.'}
+L.oninput=S.oninput=draw;get('reset').onclick=()=>{L.value=16;S.value=4;draw()};draw()
+</script></html>
