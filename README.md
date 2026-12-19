@@ -6,7 +6,7 @@ I study how vehicles share limited wireless bandwidth and roadside computing cap
 
 I hold a bachelor's degree in Electrical Engineering from FAST-NUCES Karachi. I am seeking funded PhD opportunities starting in Fall 2027 in mobile edge computing, wireless networks and multi-agent learning.
 
-[LinkedIn](https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/) · [Paper](https://doi.org/10.26480/imcs.02.2026.50.58) · [LA-MEC research code](https://github.com/engineer-haseeb/A-MEC-Computation-Offloading) · [Experiment](simulate.py) · [Portfolio website source](index.html)
+[LinkedIn](https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/) · [Paper](https://imcs.org.my/2imcs2026-50-58/) · [LA-MEC research code](https://github.com/engineer-haseeb/A-MEC-Computation-Offloading) · [Experiment](simulate.py) · [Portfolio website source](index.html)
 
 ## Research
 
@@ -14,7 +14,7 @@ I hold a bachelor's degree in Electrical Engineering from FAST-NUCES Karachi. I 
 
 **Published work — Learning automata.** My co-author and I studied how individual users can adapt offloading decisions through probabilistic rewards and penalties.
 
-A. H. Soomro and H. M. Younis (2026). Learning automata for dynamic multi-user computation offloading in mobile edge computing: A linear reward-penalty approach. Information Management and Computer Science, 9(2), 50–58. [DOI](https://doi.org/10.26480/imcs.02.2026.50.58) · [BibTeX](publication.bib)
+A. H. Soomro and H. M. Younis (2026). Learning automata for dynamic multi-user computation offloading in mobile edge computing: A linear reward-penalty approach. Information Management and Computer Science, 9(2), 50–58. [Read or download the paper](https://imcs.org.my/2imcs2026-50-58/) · [BibTeX](publication.bib)
 
 ## Can a shorter queue hide lost work?
 
