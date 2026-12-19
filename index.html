@@ -73,14 +73,56 @@ button:hover{background:#264161}
 .paper{border-color:#9a8aff}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.intro>div:first-child{animation:appear .65s ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}}}
 @media(max-width:850px){.scene{width:min(100%,400px);margin:10px auto 0}.hero{background:radial-gradient(circle at 50% 76%,#152c51,transparent 44%),#0b1526}}
-</style></head>
+
+:root{--ink:#e2eff9;--blue:#81dbe5;--line:#2a4056;--panel:#14273c;--road:#263f58;--sky:#243d56;--violet:#b7b9f6}
+body{background:#0d1b2c;color:#bfd0df}
+.hero{background:radial-gradient(ellipse at 77% 54%,#1a3451,transparent 49%),#102136}
+.links .primary{background:#86dce6}
+article,pre,.vec{background:var(--panel);border-color:var(--line)}
+#theme,.vec button{color:var(--ink);border-color:var(--line);font-size:14px;background:var(--panel)}
+#theme:hover,.vec button:hover{border-color:var(--blue)}
+nav{gap:16px}
+.profile{display:flex;align-items:center;gap:20px;margin:18px 0}
+.profile img{width:116px;height:133px;object-fit:cover;object-position:center 30%;border:2px solid #84cad9;border-radius:18px;box-shadow:0 5px 22px #06142426}
+.profile .lead{font-size:18px;margin:0}
+.profile span{display:block;font-size:15px;margin-top:5px}
+.contacts{display:flex;flex-wrap:wrap;gap:18px 38px;overflow-wrap:anywhere}
+.contacts small{display:block;margin-bottom:4px;color:var(--ink)}
+.vec{margin:26px 0 0;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.vec svg{width:100%;display:block}
+.vec figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;font-size:14px}
+.vec button{flex:none}
+html[data-mode=light]{color-scheme:light;--ink:#183752;--blue:#05667c;--line:#bed4e1;--panel:#e1eff6;--road:#bed3e2;--sky:#cadfea;--violet:#5559a2}
+[data-mode=light] body{background:#eff6fa;color:#37536a}
+[data-mode=light] .hero{background:radial-gradient(ellipse at 77% 54%,#c5deee,transparent 50%),#e4f1f8}
+[data-mode=light] h1{background:none;color:var(--ink)}
+[data-mode=light] .lead,[data-mode=light] a:hover{color:#123d57}
+[data-mode=light] .links .primary{color:#ebfaff;background:#14657b}
+[data-mode=light] .links .primary:hover{background:#124e68}
+[data-mode=light] .scene button{background:#d6eaf4;color:#173955;border-color:#98bbcf}
+[data-mode=light] article{color:#304e66}
+[data-mode=light] article :is(h2,small,a,output,button){color:var(--blue)}
+[data-mode=light] article button:hover{background:#c8dfea}
+[data-mode=light] #plot g{fill:#284d68}
+[data-mode=light] #plot path{stroke:#aac6d6}
+[data-mode=light] #plot polyline:first-of-type{stroke:#985021}
+[data-mode=light] #plot polyline:last-of-type{stroke:#007678}
+[data-mode=light] tbody tr:first-child td:first-child{color:#985021!important}
+[data-mode=light] tbody tr:last-child td:first-child{color:#007678!important}
+[data-mode=light] td,[data-mode=light] th{border-color:#aac6d6}
+[data-mode=light] input{accent-color:#087580}
+@media(max-width:1050px){header{gap:12px}nav{gap:10px 15px}}
+@media(max-width:560px){.profile{gap:14px}.profile img{width:90px;height:110px}.profile .lead{font-size:16px}.profile span{font-size:13px}.vec figcaption{align-items:flex-start;flex-direction:column}.contacts{flex-direction:column}.intro h1{font-size:clamp(31px,8.5vw,42px)}}
+</style><script>
+try{document.documentElement.dataset.mode=localStorage.getItem('portfolio-mode')==='light'?'light':'navy'}catch{}
+</script></head>
 <body id="top">
 <header class="wrap"><a class="brand" href="#top"><span>AHS</span>Abdul Haseeb Soomro</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#paper">Publications</a><a href="#demo">Experiment</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#paper">Publications</a><a href="#demo">Experiment</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme" type="button">☀ Light mode</button></nav></header>
 <main><div class="hero" id="about"><div class="wrap intro"><div>
 <small>Vehicular Edge Computing</small>
 <h1>Abdul Haseeb Soomro</h1>
-<p class="lead">MS student in Computer Science<br>Southwest University of Science and Technology · Mianyang, China</p>
+<div class="profile"><img src="haseeb.webp" alt="Abdul Haseeb Soomro" width="116" height="133"><div><p class="lead"><strong>MS student in Computer Science</strong><br>Southwest University of Science and Technology</p><span>Mianyang, China</span></div></div>
 <p>I study how vehicles share wireless bandwidth and roadside computing power. My research asks which tasks a busy edge server should accept and which should stay on the vehicle.</p>
 <div class="links"><a class="primary" href="#paper">Read my work ↓</a><a href="https://scholar.google.com/citations?user=1nBhSbAAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://github.com/engineer-haseeb">GitHub ↗</a><a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">LinkedIn ↗</a></div>
 </div>
@@ -93,7 +135,34 @@ button:hover{background:#264161}
 </div></section>
 <section class="row" id="research"><h2>Research</h2><div>
 <p><strong>Task admission and queue stability.</strong> When several vehicles send tasks to one roadside server, a short queue can mean fast service or a high rejection rate. I study both outcomes alongside transmission delays and computing capacity.</p>
-<p><strong>Distributed decision-making.</strong> I’m interested in how users learn to share resources from local feedback, and how multi-agent reinforcement learning and Lyapunov optimization can help manage changing network loads.</p>
+<p><strong>Distributed decision-making.</strong> I’m interested in how users learn to share resources from local feedback, and how multi-agent reinforcement learning and Lyapunov optimization can help manage changing network loads.</p><figure class="vec">
+<svg viewBox="0 0 640 218" role="img" aria-label="Vehicles exchange tasks and results with a roadside edge server as they travel in opposite directions.">
+<defs>
+<g id="sedan" stroke-linejoin="round">
+<path fill="currentColor" d="M-36 -3v-12l10 -3 12 -11h23l15 11 12 4 2 11z"/>
+<path fill="#162e48" d="M-21 -18l9 -8h8v8zm21 0v-8h8l11 8z"/>
+<path stroke="#fff4cc" stroke-width="3" d="M29 -12h7"/>
+<path stroke="#ed7f82" stroke-width="3" d="M-36 -12h6"/>
+<g fill="#0e1c2d" stroke="#8faac3" stroke-width="2"><circle cx="-22" cy="-3" r="6"/><circle cx="22" cy="-3" r="6"/></g>
+</g></defs>
+<path fill="var(--sky)" d="M0 129V83h27V60h32v48h16V78h34v21h42V68h26v28h34v-9h28v42h174V90h24V69h28v41h34V85h37V55h28v45h19V69h34v25h23v35Z"/>
+<path fill="var(--road)" d="M0 129h640v89H0z"/>
+<path stroke="var(--ink)" opacity=".55" stroke-dasharray="18 14" stroke-width="2" d="M0 173h640"/>
+<g stroke="var(--blue)" fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M299 128l21 -82 21 82m-35 -25 23 -21h-18l23 21h-28l30 24m-32 0 30 -24"/>
+<path d="M306 36q-11 11 0 22m28 -22q11 11 0 22M298 28q-19 19 0 38m44 -38q19 19 0 38"/>
+<circle cx="320" cy="47" r="4" fill="var(--blue)"/>
+<rect x="355" y="91" width="46" height="36" rx="4" fill="var(--panel)"/>
+<path d="M356 103h44m-44 12h44m-35 -18h5m-5 12h5m-5 12h5"/>
+</g>
+<g font-family="Arial" font-size="19" font-weight="600" fill="var(--ink)"><text x="369" y="45">Roadside edge server</text><text id="phase" x="25" y="45">Task upload</text></g>
+<g stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 5" fill="none"><path id="route"/></g>
+<circle id="packet" r="5" fill="var(--blue)" stroke="var(--panel)"/>
+<use id="carA" href="#sedan" color="var(--blue)" transform="translate(95 163)"/>
+<use id="carB" href="#sedan" color="var(--violet)" transform="translate(540 207) scale(-1 1)"/>
+</svg>
+<figcaption>Vehicular edge computing · A car sends a task to a nearby server and receives the result while moving.<button id="traffic" type="button">Pause traffic</button></figcaption>
+</figure>
 </div></section>
 <section class="row" id="paper"><h2>Publications</h2><div class="paper">
 <small>Journal article · 2026</small>
@@ -121,7 +190,7 @@ button:hover{background:#264161}
 <section class="row" id="education"><h2>Education</h2><div>
 <p><strong>MS in Computer Science</strong> · Expected June 2027<br>Southwest University of Science and Technology, Mianyang, China</p>
 <p><strong>BS in Electrical Engineering</strong><br>FAST National University of Computer and Emerging Sciences, Karachi, Pakistan</p></div></section>
-<section class="row" id="contact"><h2>Contact</h2><div><p>For PhD opportunities or research collaborations, <a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">message me on LinkedIn ↗</a>.</p></div></section>
+<section class="row" id="contact"><h2>Contact</h2><div class="contacts"><div><small>Email</small><a href="mailto:haseebsoomro1101@gmail.com">haseebsoomro1101@gmail.com</a></div><div><small>WeChat</small>19380589924</div><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/abdul-haseeb-soomro-ahs7/">abdul-haseeb-soomro-ahs7 ↗</a></div></div></section>
 </div></main>
 <footer class="wrap"><span>Abdul Haseeb Soomro · Mianyang, China</span><a href="#top">Back to top ↑</a></footer>
 <script>
@@ -204,6 +273,45 @@ document.addEventListener('visibilitychange',sync);
 if(reduce.addEventListener)reduce.addEventListener('change',()=>{paused=reduce.matches;sync()});
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
 paint();sync()
+})();
+</script>
+<script>
+(()=>{
+const theme=get('theme'),root=document.documentElement;
+function label(){theme.textContent=root.dataset.mode==='light'?'☾ Navy mode':'☀ Light mode'}
+label();
+theme.onclick=()=>{
+ root.dataset.mode=root.dataset.mode==='light'?'navy':'light';
+ try{localStorage.setItem('portfolio-mode',root.dataset.mode)}catch{}
+ label()
+};
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),control=get('traffic');
+let paused=motion.matches,active=true,id,prev=0,t=1.95;
+function display(){
+ const u=t/12%1,x=-45+730*u,b=685-730*((u+.87)%1);
+ get('carA').setAttribute('transform','translate('+x+' 163)');
+ get('carB').setAttribute('transform','translate('+b+' 207) scale(-1 1)');
+ let sending=u<.43,processing=u>=.43&&u<.57,connected=u>=.13&&u<=.87;
+ let f=sending?(u-.13)/.30:(.87-u)/.30;
+ get('phase').textContent=!connected?'Local computing':processing?'Processing':sending?'Task upload':'Result download';
+ get('route').setAttribute('d',connected?'M'+x+' 133 Q'+x+' 47 320 47':'');
+ get('packet').setAttribute('opacity',connected&&!processing?'1':'0');
+ get('packet').setAttribute('cx',x+(320-x)*f*f);
+ get('packet').setAttribute('cy',47+86*(1-f)*(1-f))
+}
+function run(now){
+ if(now-prev>=33){t+=Math.min(.08,(now-prev)/1000);prev=now;display()}
+ id=requestAnimationFrame(run)
+}
+function update(){
+ cancelAnimationFrame(id);control.textContent=paused?'Play traffic':'Pause traffic';
+ if(active&&!paused&&!document.hidden)id=requestAnimationFrame(run)
+}
+control.onclick=()=>{paused=!paused;update()};
+document.addEventListener('visibilitychange',update);
+if(motion.addEventListener)motion.addEventListener('change',()=>{paused=motion.matches;update()});
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{active=e.isIntersecting;update()}).observe(get('route').closest('figure'));
+display();update()
 })();
 </script>
 </body></html>
