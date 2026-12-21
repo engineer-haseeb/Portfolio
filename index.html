@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abdul Haseeb Soomro | Vehicular Edge Computing</title>
 <meta name="description" content="Abdul Haseeb Soomro, MS student in Computer Science at SWUST. Research on vehicular edge computing, task offloading and queue stability. Publications, code and an interactive experiment.">
-<style>
+<script>
+(()=>{
+ let saved;
+ try{saved=localStorage.getItem('portfolio-language')}catch{}
+ const requested=new URLSearchParams(location.search).get('lang');
+ const choice=['zh','zh-CN','en'].includes(requested)?requested:saved||navigator.language||'en';
+ if(/^zh/i.test(choice))document.documentElement.lang='zh-CN';
+})();
+</script><style>
 *{box-sizing:border-box}
 :root{--ink:#102d49;--blue:#145fa6;--line:#d5e1ec}
 body{margin:0;color:#30485e;font:17px/1.62 Arial,sans-serif}
@@ -113,12 +121,20 @@ html[data-mode=light]{color-scheme:light;--ink:#183752;--blue:#05667c;--line:#be
 [data-mode=light] input{accent-color:#087580}
 @media(max-width:1050px){header{gap:12px}nav{gap:10px 15px}}
 @media(max-width:560px){.profile{gap:14px}.profile img{width:90px;height:110px}.profile .lead{font-size:16px}.profile span{font-size:13px}.vec figcaption{align-items:flex-start;flex-direction:column}.contacts{flex-direction:column}.intro h1{font-size:clamp(31px,8.5vw,42px)}}
+#language{border:1px solid var(--blue);border-radius:5px;padding:7px 12px;color:var(--blue);font-size:14px;font-weight:600;white-space:nowrap}
+#language:hover{background:var(--blue);color:var(--panel);text-decoration:none}
+:lang(zh-CN) body,html[lang=zh-CN] nav,html[lang=zh-CN] button,html[lang=zh-CN] .lead,html[lang=zh-CN] small,html[lang=zh-CN] .year,html[lang=zh-CN] svg text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[lang=zh-CN] p{line-height:1.85}
+html[lang=zh-CN] :is(h2,h3){letter-spacing:0;line-height:1.45}
+html[lang=zh-CN] :is(small,.year){letter-spacing:.04em}
+html[lang=zh-CN] .controls label{min-width:220px}
+@media(max-width:540px){nav{gap:10px 14px}#language{padding:6px 10px}html[lang=zh-CN] .row h2{font-size:25px}}
 </style><script>
 try{document.documentElement.dataset.mode=localStorage.getItem('portfolio-mode')==='light'?'light':'navy'}catch{}
 </script></head>
 <body id="top">
 <header class="wrap"><a class="brand" href="#top"><span>AHS</span>Abdul Haseeb Soomro</a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#paper">Publications</a><a href="#demo">Experiment</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme" type="button">☀ Light mode</button></nav></header>
+<nav aria-label="Main"><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#paper">Publications</a><a href="#demo">Experiment</a><a href="#education">Education</a><a href="#contact">Contact</a><a id="language" href="?lang=zh" lang="zh-CN">简体中文</a><button id="theme" type="button">☀ Light mode</button></nav></header>
 <main><div class="hero" id="about"><div class="wrap intro"><div>
 <small>Vehicular Edge Computing</small>
 <h1>Abdul Haseeb Soomro</h1>
@@ -170,7 +186,7 @@ try{document.documentElement.dataset.mode=localStorage.getItem('portfolio-mode')
 <p><strong>A. H. Soomro</strong> and H. M. Younis<br><em>Information Management and Computer Science</em>, 9(2), 50–58.</p>
 <p>Each user updates the probability of offloading a task based on rewards and penalties. We study how these individual decisions evolve when users share an edge server.</p>
 <div class="links"><a href="https://imcs.org.my/2imcs2026-50-58/">Read paper ↗</a><a href="https://github.com/engineer-haseeb/A-MEC-Computation-Offloading">Source code ↗</a><a href="publication.bib" download>Download BibTeX ↓</a></div>
-<details><summary>Show citation</summary><pre>@article{soomro2026offloading,
+<details><summary>Show citation</summary><pre lang="en">@article{soomro2026offloading,
   author = {Soomro, A. H. and Younis, H. M.},
   title = {Learning Automata for Dynamic Multi-User Computation Offloading in Mobile Edge Computing: A Linear Reward-Penalty Approach},
   journal = {Information Management and Computer Science},
@@ -194,6 +210,111 @@ try{document.documentElement.dataset.mode=localStorage.getItem('portfolio-mode')
 </div></main>
 <footer class="wrap"><span>Abdul Haseeb Soomro · Mianyang, China</span><a href="#top">Back to top ↑</a></footer>
 <script>
+const zh=()=>document.documentElement.lang==='zh-CN';
+const tr=(en,cn)=>zh()?cn:en;
+(()=>{
+ const langLink=document.getElementById('language');
+ const translations=new Map(Object.entries({
+ "2026": "2026 年",
+ "About": "个人简介",
+ "News": "动态",
+ "Research": "研究方向",
+ "Publications": "发表论文",
+ "Experiment": "互动实验",
+ "Education": "教育背景",
+ "Contact": "联系方式",
+ "Vehicular Edge Computing": "车联网边缘计算",
+ "MS student in Computer Science": "计算机科学硕士研究生",
+ "Southwest University of Science and Technology": "西南科技大学",
+ "Mianyang, China": "中国 · 四川绵阳",
+ "I study how vehicles share wireless bandwidth and roadside computing power. My research asks which tasks a busy edge server should accept and which should stay on the vehicle.": "我研究多辆车如何共享无线带宽和路侧算力。一个核心问题是，当边缘服务器负载较高时，哪些任务应当卸载到服务器，哪些任务应当留在车端处理？",
+ "Read my work ↓": "查看论文 ↓",
+ "Google Scholar ↗": "谷歌学术 ↗",
+ "LinkedIn ↗": "领英 ↗",
+ "Fall 2027": "2027 年秋季入学",
+ "I’m seeking a funded PhD position in mobile edge computing, wireless networks or multi-agent learning.": "我正在申请有经费资助的博士研究生岗位，研究方向包括移动边缘计算、无线网络和多智能体学习。",
+ "Get in touch": "联系我",
+ "Our": "我们关于",
+ "paper on learning automata": "学习自动机的论文",
+ "appeared in": "已发表于",
+ ". The implementation is available on GitHub.": "。相关代码已在 GitHub 上公开。",
+ "Task admission and queue stability.": "任务接纳与队列稳定性。",
+ "When several vehicles send tasks to one roadside server, a short queue can mean fast service or a high rejection rate. I study both outcomes alongside transmission delays and computing capacity.": "多辆车同时向一台路侧服务器提交任务时，队列短可能是因为处理速度快，也可能是因为服务器拒绝了大量任务。我研究传输时延和计算资源的限制如何影响任务接纳率与队列长度。",
+ "Distributed decision-making.": "分布式决策。",
+ "I’m interested in how users learn to share resources from local feedback, and how multi-agent reinforcement learning and Lyapunov optimization can help manage changing network loads.": "我关注用户如何根据本地反馈学习共享资源，以及如何结合多智能体强化学习与李雅普诺夫优化来应对网络负载的变化。",
+ "Roadside edge server": "路侧边缘服务器",
+ "Vehicular edge computing · A car sends a task to a nearby server and receives the result while moving.": "车联网边缘计算示意图 · 车辆在行驶中将计算任务卸载到附近的边缘服务器，并接收服务器返回的结果。",
+ "Journal article · 2026": "期刊论文 · 2026 年",
+ "Learning Automata for Dynamic Multi-User Computation Offloading in Mobile Edge Computing: A Linear Reward-Penalty Approach": "基于学习自动机的移动边缘计算多用户动态计算卸载：一种线性奖惩方法",
+ "and H. M. Younis": "与 H. M. Younis",
+ ", 9(2), 50–58.": "，第 9 卷第 2 期，第 50–58 页。",
+ "Each user updates the probability of offloading a task based on rewards and penalties. We study how these individual decisions evolve when users share an edge server.": "每位用户根据奖励和惩罚调整将任务卸载到边缘服务器的概率。我们研究了多个用户共享同一台边缘服务器时，各自的卸载决策如何随时间变化。",
+ "Read paper ↗": "阅读原文 ↗",
+ "Source code ↗": "源代码 ↗",
+ "Download BibTeX ↓": "下载 BibTeX ↓",
+ "Show citation": "查看引用格式",
+ "Interactive experiment": "互动实验",
+ "What does a shorter queue cost?": "缩短队列需要付出什么代价？",
+ "Two bursts of work reach one server over 80 time slots. Adjust the admission cap or processing capacity. Each accepted task can be served in the same slot. Rejected tasks leave the system.": "在 80 个时隙内，一台服务器会经历两次任务到达高峰。试着调整处理前的队列上限或每个时隙的处理能力。新接纳的任务在当前时隙即可得到处理，被拒绝的任务则离开系统。",
+ "Cap before service": "处理前的队列上限",
+ "Tasks served per slot": "每个时隙最多处理的任务数",
+ "Reset": "重置",
+ "Policy": "策略",
+ "Served": "已处理",
+ "Rejected": "已拒绝",
+ "Peak": "峰值",
+ "Mean": "均值",
+ "Independent synthetic demonstration. It excludes wireless delays and mobility. These figures are separate from my thesis and publication.": "本实验使用模拟数据，未考虑无线传输时延和车辆移动。实验仅用于演示，与我的学位论文及已发表论文中的研究结果无关。",
+ "View Python experiment ↗": "查看 Python 实验代码 ↗",
+ "MS in Computer Science": "计算机科学硕士（在读）",
+ "· Expected June 2027": "· 预计 2027 年 6 月毕业",
+ "Southwest University of Science and Technology, Mianyang, China": "西南科技大学，中国四川绵阳",
+ "BS in Electrical Engineering": "电气工程学士",
+ "FAST National University of Computer and Emerging Sciences, Karachi, Pakistan": "巴基斯坦国立计算机与新兴科学大学（FAST-NUCES），巴基斯坦卡拉奇",
+ "Email": "电子邮箱",
+ "WeChat": "微信",
+ "LinkedIn": "领英",
+ "Abdul Haseeb Soomro · Mianyang, China": "Abdul Haseeb Soomro · 中国四川绵阳",
+ "Back to top ↑": "返回顶部 ↑"
+}));
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const labels=[];
+ while(walker.nextNode()){
+   const n=walker.currentNode,original=n.data,k=original.trim();
+   if(translations.has(k))labels.push([n,original,original.replace(k,translations.get(k))]);
+ }
+ const desc=document.querySelector('meta[name=description]'),englishDesc=desc.content;
+ const attributes=[['nav','主导航'],['.vec svg','两辆车相向行驶，其中一辆将任务上传至路侧边缘服务器并接收计算结果。'],['#plot','80 个时隙内每个时隙结束时的队列长度']].map(([sel,cn])=>{
+  const el=document.querySelector(sel);return [el,el.getAttribute('aria-label'),cn]
+ });
+ function render(){
+   for(const [n,en,cn] of labels)n.data=tr(en,cn);
+   for(const [el,en,cn] of attributes)el.setAttribute('aria-label',tr(en,cn));
+   document.title='Abdul Haseeb Soomro | '+tr('Vehicular Edge Computing','车联网边缘计算');
+   desc.content=tr(englishDesc,'西南科技大学计算机科学硕士研究生 Abdul Haseeb Soomro 的学术主页，介绍车联网边缘计算、任务卸载与队列稳定性研究，提供论文、代码和互动实验。');
+   langLink.textContent=tr('简体中文','English');
+   langLink.lang=tr('zh-CN','en');
+   langLink.hreflang=langLink.lang;
+   const url=new URL(location.href);
+   url.searchParams.set('lang',tr('zh','en'));
+   langLink.href=url.href;
+   document.querySelector('.paper h3').lang=document.documentElement.lang;
+   window.dispatchEvent(new Event('portfolio-language'));
+ }
+ langLink.addEventListener('click',e=>{
+   if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+   e.preventDefault();
+   const next=tr('zh','en');
+   document.documentElement.lang=next==='zh'?'zh-CN':'en';
+   try{localStorage.setItem('portfolio-language',next)}catch{}
+   const url=new URL(location.href);url.searchParams.set('lang',next);
+   try{history.replaceState(history.state,'',url)}catch{}
+   render()
+ });
+ render();
+})();
+</script>
+<script>
 const get=id=>document.getElementById(id), L=get('limit'), S=get('speed');
 function draw(){
 get('cap').value=L.value;get('rate').value=S.value;
@@ -204,9 +325,10 @@ let a=t<=12?2:t<=28?7:t<=40?2:t<=50?8:1;
 r+=Math.max(0,q+a-bound);q=Math.min(bound,q+a);let done=Math.min(q,+S.value);n+=done;q-=done;y.push(q)}
 return {q,r,n,y,peak:Math.max(...y),mean:(Math.round(y.reduce((a,b)=>a+b)/80*100)/100).toFixed(2)}})
 let m=Math.max(2,Math.ceil(data[0].peak/2)*2), colors=['#ffc77e','#78e6d1'];
-get('plot').innerHTML='<g fill="#d1e1e6" font-size="18">'+[0,1,2].map(i=>'<path stroke="#395967" d="M46 '+(180-i*75)+'h640"/><text x="2" y="'+(186-i*75)+'">'+i*m/2+'</text>').join('')+'<text x="46" y="211">0</text><text x="300" y="211">Time slot</text><text x="660" y="211">80</text></g>'+data.map((d,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="4" points="'+d.y.map((q,t)=>(46+t*8)+','+(180-q*150/m)).join(' ')+'"/>').join('');
-document.querySelector('tbody').innerHTML=data.map((d,i)=>'<tr><td style="color:'+colors[i]+'">'+(i?'Capped':'Accept all')+'</td>'+[d.n,d.r,d.peak,d.mean].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
-get('note').textContent='Of 270 tasks, the cap rejects '+data[1].r+'. At slot 80, '+data[0].q+' remain under unrestricted admission and '+data[1].q+' under capped admission. Peak and mean measure backlog after service.'}
+get('plot').innerHTML='<g fill="#d1e1e6" font-size="18">'+[0,1,2].map(i=>'<path stroke="#395967" d="M46 '+(180-i*75)+'h640"/><text x="2" y="'+(186-i*75)+'">'+i*m/2+'</text>').join('')+'<text x="46" y="211">0</text><text x="300" y="211">'+tr('Time slot','时隙')+'</text><text x="660" y="211">80</text></g>'+data.map((d,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="4" points="'+d.y.map((q,t)=>(46+t*8)+','+(180-q*150/m)).join(' ')+'"/>').join('');
+document.querySelector('tbody').innerHTML=data.map((d,i)=>'<tr><td style="color:'+colors[i]+'">'+(i?tr('Capped','限量接纳'):tr('Accept all','全部接纳'))+'</td>'+[d.n,d.r,d.peak,d.mean].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+get('note').textContent=zh()?`共 270 个任务，限量接纳策略拒绝了 ${data[1].r} 个。第 80 个时隙结束时，全部接纳策略下还剩 ${data[0].q} 个任务，限量接纳策略下还剩 ${data[1].q} 个。峰值和均值均按每个时隙处理结束后的队列长度计算。`:'Of 270 tasks, the cap rejects '+data[1].r+'. At slot 80, '+data[0].q+' remain under unrestricted admission and '+data[1].q+' under capped admission. Peak and mean measure backlog after service.'}
+window.addEventListener("portfolio-language",draw);
 L.oninput=S.oninput=draw;get('reset').onclick=()=>{L.value=16;S.value=4;draw()};draw();
 </script>
 <script>
@@ -265,10 +387,10 @@ function tick(now){
  frame=requestAnimationFrame(tick)
 }
 function sync(){
- cancelAnimationFrame(frame);toggle.textContent=paused?'Play motion':'Pause motion';
+ cancelAnimationFrame(frame);toggle.textContent=paused?tr('Play motion','播放地球动画'):tr('Pause motion','暂停地球动画');
  if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
 }
-toggle.hidden=false;toggle.onclick=()=>{paused=!paused;sync()};
+window.addEventListener('portfolio-language',sync);toggle.hidden=false;toggle.onclick=()=>{paused=!paused;sync()};
 document.addEventListener('visibilitychange',sync);
 if(reduce.addEventListener)reduce.addEventListener('change',()=>{paused=reduce.matches;sync()});
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
@@ -278,7 +400,7 @@ paint();sync()
 <script>
 (()=>{
 const theme=get('theme'),root=document.documentElement;
-function label(){theme.textContent=root.dataset.mode==='light'?'☾ Navy mode':'☀ Light mode'}
+function label(){theme.textContent=root.dataset.mode==='light'?tr('☾ Navy mode','☾ 深色模式'):tr('☀ Light mode','☀ 浅色模式')}
 label();
 theme.onclick=()=>{
  root.dataset.mode=root.dataset.mode==='light'?'navy':'light';
@@ -293,7 +415,7 @@ function display(){
  get('carB').setAttribute('transform','translate('+b+' 207) scale(-1 1)');
  let sending=u<.43,processing=u>=.43&&u<.57,connected=u>=.13&&u<=.87;
  let f=sending?(u-.13)/.30:(.87-u)/.30;
- get('phase').textContent=!connected?'Local computing':processing?'Processing':sending?'Task upload':'Result download';
+ get('phase').textContent=!connected?tr('Local computing','车端计算'):processing?tr('Processing','服务器处理中'):sending?tr('Task upload','上传任务'):tr('Result download','下载结果');
  get('route').setAttribute('d',connected?'M'+x+' 133 Q'+x+' 47 320 47':'');
  get('packet').setAttribute('opacity',connected&&!processing?'1':'0');
  get('packet').setAttribute('cx',x+(320-x)*f*f);
@@ -304,9 +426,10 @@ function run(now){
  id=requestAnimationFrame(run)
 }
 function update(){
- cancelAnimationFrame(id);control.textContent=paused?'Play traffic':'Pause traffic';
+ cancelAnimationFrame(id);control.textContent=paused?tr('Play traffic','播放车辆动画'):tr('Pause traffic','暂停车辆动画');
  if(active&&!paused&&!document.hidden)id=requestAnimationFrame(run)
 }
+window.addEventListener('portfolio-language',()=>{label();display();update()});
 control.onclick=()=>{paused=!paused;update()};
 document.addEventListener('visibilitychange',update);
 if(motion.addEventListener)motion.addEventListener('change',()=>{paused=motion.matches;update()});
